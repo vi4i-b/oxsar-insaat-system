@@ -160,14 +160,16 @@ export function resolveClientMagicLinkUrl(
   magicToken: string,
   serverMagicLinkUrl?: string | null
 ): string {
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname;
-    // When running locally or on a preview/Vercel deployment, point directly to this app's /p/:token route
-    if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.vercel.app')) {
-      return `${window.location.origin}/p/${magicToken}`;
-    }
+  const envBase = import.meta.env.VITE_PUBLIC_APP_URL?.trim();
+  const runtimeOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+  const baseUrl = (envBase || runtimeOrigin).replace(/\/+$/, '');
+
+  if (baseUrl) {
+    const normalizedBase = baseUrl.endsWith('/p') ? baseUrl.slice(0, -2) : baseUrl;
+    return `${normalizedBase}/p/${magicToken}`;
   }
-  return serverMagicLinkUrl || `https://oxsarinsaat.az/p/${magicToken}`;
+
+  return serverMagicLinkUrl || `/p/${magicToken}`;
 }
 
 export function computeWarrantyExpiryDate(
