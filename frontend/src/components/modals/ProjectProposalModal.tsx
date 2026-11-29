@@ -24,6 +24,7 @@ import {
   formatAZN,
   formatDateAZ,
   formatM2,
+  resolveClientMagicLinkUrl,
 } from '../../utils/formatters';
 import { useToast } from '../../context/ToastContext';
 
@@ -184,7 +185,9 @@ export const ProjectProposalModal: React.FC<ProjectProposalModalProps> = ({
 
   const handleCopyLink = async () => {
     if (!createdProject) return;
-    await navigator.clipboard.writeText(createdProject.magic_link_url);
+    await navigator.clipboard.writeText(
+      resolveClientMagicLinkUrl(createdProject.magic_token, createdProject.magic_link_url)
+    );
     toast.success('Müştəri Magic-Link ünvanı buferə kopyalandı!');
   };
 
@@ -224,7 +227,10 @@ export const ProjectProposalModal: React.FC<ProjectProposalModalProps> = ({
               <div className="flex items-center gap-2">
                 <input
                   readOnly
-                  value={createdProject.magic_link_url}
+                  value={resolveClientMagicLinkUrl(
+                    createdProject.magic_token,
+                    createdProject.magic_link_url
+                  )}
                   className="flex-1 bg-white rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono text-sky-700"
                 />
                 <button
@@ -352,7 +358,10 @@ export const ProjectProposalModal: React.FC<ProjectProposalModalProps> = ({
                   clientName: createdProject.client_name,
                   projectName: createdProject.name,
                   totalAmount: createdProject.total_amount,
-                  magicLinkUrl: createdProject.magic_link_url,
+                  magicLinkUrl: resolveClientMagicLinkUrl(
+                    createdProject.magic_token,
+                    createdProject.magic_link_url
+                  ),
                   warrantyYears: createdProject.warranty_years,
                 })}
                 target="_blank"

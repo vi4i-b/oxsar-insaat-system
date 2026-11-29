@@ -15,6 +15,7 @@ import { AuditLogsPage } from './pages/AuditLogsPage';
 import { UstaLoginPage } from './pages/usta/UstaLoginPage';
 import { UstaFieldPage } from './pages/usta/UstaFieldPage';
 import { UstaWalletPage } from './pages/usta/UstaWalletPage';
+import { ClientPortalPage } from './pages/client/ClientPortalPage';
 import { PageLoader } from './components/ui/EmptyState';
 
 // --- Portal 1 (/admin) Guards ---
@@ -84,6 +85,8 @@ const DocumentTitleSync: React.FC = () => {
   useEffect(() => {
     if (pathname.startsWith('/usta')) {
       document.title = 'Oxşar İnşaat — İşçi (Usta) Portalı';
+    } else if (pathname.startsWith('/p/')) {
+      document.title = 'Oxşar İnşaat — Müştəri İzləmə Kabineti';
     } else {
       document.title = 'Oxşar İnşaat — Müdir Portalı';
     }
@@ -146,6 +149,9 @@ export const App: React.FC = () => {
                 <Route index element={<UstaFieldPage />} />
                 <Route path="wallet" element={<UstaWalletPage />} />
               </Route>
+
+              {/* PORTAL 3: MÜŞTƏRİ MAGIC-LINK PORTALI (/p/:magicToken) */}
+              <Route path="/p/:magicToken" element={<ClientPortalPage />} />
 
               <Route path="*" element={<Navigate to="/admin" replace />} />
             </Routes>

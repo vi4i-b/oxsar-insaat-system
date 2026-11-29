@@ -21,6 +21,7 @@ import {
   Wrench,
   Clock,
   Droplets,
+  ExternalLink,
 } from 'lucide-react';
 import { projectsService } from '../api/projectsService';
 import { materialsService } from '../api/materialsService';
@@ -39,8 +40,10 @@ import {
   formatDateTimeAZ,
   formatM2,
   formatPercent,
+  resolveClientMagicLinkUrl,
 } from '../utils/formatters';
 import { ProjectStatusBadge, SupplyTypeBadge } from '../components/ui/StatusBadge';
+import { MediaPreview } from '../components/ui/MediaPreview';
 import { EmptyState, PageLoader } from '../components/ui/EmptyState';
 import { Modal } from '../components/ui/Modal';
 import { useToast } from '../context/ToastContext';
@@ -372,22 +375,37 @@ export const ProjectDetailPage: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <code className="text-xs sm:text-sm font-mono bg-slate-800 px-3 py-1.5 rounded-lg text-sky-200 truncate max-w-full">
-              {project.magic_link_url}
+              {resolveClientMagicLinkUrl(project.magic_token, project.magic_link_url)}
             </code>
             <button
               type="button"
-              onClick={() => copyText(project.magic_link_url, 'Magic-Link')}
+              onClick={() =>
+                copyText(
+                  resolveClientMagicLinkUrl(project.magic_token, project.magic_link_url),
+                  'Magic-Link'
+                )
+              }
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold"
             >
               <Copy className="w-3.5 h-3.5" /> Kopyala
             </button>
+            <Link
+              to={`/p/${project.magic_token}`}
+              target="_blank"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold"
+            >
+              <ExternalLink className="w-3.5 h-3.5" /> Müştəri Ekranı
+            </Link>
             <a
               href={buildWhatsAppProposalUrl({
                 clientPhone: project.client_phone,
                 clientName: project.client_name,
                 projectName: project.name,
                 totalAmount: project.total_amount,
-                magicLinkUrl: project.magic_link_url,
+                magicLinkUrl: resolveClientMagicLinkUrl(
+                  project.magic_token,
+                  project.magic_link_url
+                ),
                 warrantyYears: project.warranty_years,
               })}
               target="_blank"
@@ -651,7 +669,7 @@ export const ProjectDetailPage: React.FC = () => {
                   </p>
                 )}
 
-                {/* Morning & Evening Live Camera Photos */}
+                {/* Morning & Evening Live Camera Photos / Videos */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <button
                     type="button"
@@ -663,8 +681,8 @@ export const ProjectDetailPage: React.FC = () => {
                     }
                     className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 text-left"
                   >
-                    <img
-                      src={log.morning_media_url}
+                    <MediaPreview
+                      url={log.morning_media_url}
                       alt="Səhər çekini"
                       className="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform"
                     />
@@ -687,8 +705,8 @@ export const ProjectDetailPage: React.FC = () => {
                       }
                       className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 text-left"
                     >
-                      <img
-                        src={log.evening_media_url}
+                      <MediaPreview
+                        url={log.evening_media_url}
                         alt="Axşam hesabatı"
                         className="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform"
                       />
@@ -1232,18 +1250,19 @@ export const ProjectDetailPage: React.FC = () => {
         )}
       </Modal>
 
-      {/* Lightbox Modal for Camera Photos */}
+      {/* Lightbox Modal for Camera Photos / Videos */}
       <Modal
         open={Boolean(lightboxImage)}
         onClose={() => setLightboxImage(null)}
-        title={lightboxImage?.title || 'Sahə Fotosu'}
+        title={lightboxImage?.title || 'Sahə Mediası'}
         size="xl"
       >
         {lightboxImage && (
-          <img
-            src={lightboxImage.url}
+          <MediaPreview
+            url={lightboxImage.url}
             alt={lightboxImage.title}
-            className="w-full rounded-xl border border-slate-200"
+            controls
+            className="w-full max-h-[75vh] object-contain rounded-xl border border-slate-200"
           />
         )}
       </Modal>

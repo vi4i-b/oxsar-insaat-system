@@ -33,9 +33,10 @@ api.interceptors.response.use(
   (response) => response.data,
   (error) => {
     const status = error.response?.status;
+    const errorCode = error.response?.data?.error_code;
     const isLoginEndpoint = error.config?.url?.includes('/login');
 
-    if (status === 401 && !isLoginEndpoint) {
+    if ((status === 401 || (status === 403 && errorCode === 'ACCOUNT_DEACTIVATED')) && !isLoginEndpoint) {
       localStorage.removeItem(TOKEN_STORAGE_KEY);
       if (window.location.pathname !== '/admin/login') {
         window.location.href = '/admin/login';

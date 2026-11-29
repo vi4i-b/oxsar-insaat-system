@@ -41,9 +41,10 @@ ustaApi.interceptors.response.use(
   (response) => response.data,
   (error) => {
     const status = error.response?.status;
+    const errorCode = error.response?.data?.error_code;
     const isLoginEndpoint = error.config?.url?.includes('/login');
 
-    if (status === 401 && !isLoginEndpoint) {
+    if ((status === 401 || (status === 403 && errorCode === 'ACCOUNT_DEACTIVATED')) && !isLoginEndpoint) {
       localStorage.removeItem(USTA_TOKEN_STORAGE_KEY);
       if (window.location.pathname !== '/usta/login') {
         window.location.href = '/usta/login';
