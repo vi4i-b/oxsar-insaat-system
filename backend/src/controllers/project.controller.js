@@ -6,7 +6,16 @@ const VALID_PROJECT_STATUSES = ['GOZLEMEDE', 'AKTIV', 'DAYANDIRILIB', 'TAMAMLAND
 const VALID_SUPPLY_TYPES = ['MATERIALLI', 'ISCILIK'];
 
 function buildMagicLinkUrl(magicToken) {
-  const base = (process.env.CLIENT_PORTAL_URL || 'https://oxsarinsaat.az/p').replace(/\/+$/, '');
+  const primaryFrontendUrl = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((url) => url.trim())
+    .filter(Boolean)[0];
+  const rawBase =
+    (process.env.CLIENT_PORTAL_URL || '').trim() ||
+    primaryFrontendUrl ||
+    'https://oxsar-insaat-system-frontend-62yg.vercel.app';
+  const cleanedBase = rawBase.replace(/\/+$/, '');
+  const base = cleanedBase.endsWith('/p') ? cleanedBase : `${cleanedBase}/p`;
   return `${base}/${magicToken}`;
 }
 
