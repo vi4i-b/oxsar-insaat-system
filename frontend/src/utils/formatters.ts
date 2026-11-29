@@ -156,6 +156,33 @@ export const AUDIT_TABLE_LABELS: Record<string, string> = {
   project_materials: 'Materiallar',
 };
 
+export function resolveClientMagicLinkUrl(
+  magicToken: string,
+  serverMagicLinkUrl?: string | null
+): string {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    // When running locally or on a preview/Vercel deployment, point directly to this app's /p/:token route
+    if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.vercel.app')) {
+      return `${window.location.origin}/p/${magicToken}`;
+    }
+  }
+  return serverMagicLinkUrl || `https://oxsarinsaat.az/p/${magicToken}`;
+}
+
+export function computeWarrantyExpiryDate(
+  completedAt: string | null | undefined,
+  warrantyYears: number,
+  explicitExpiry?: string | null
+): string | null {
+  if (explicitExpiry) return explicitExpiry;
+  if (!completedAt || warrantyYears <= 0) return null;
+  const dt = new Date(completedAt);
+  if (Number.isNaN(dt.getTime())) return null;
+  dt.setFullYear(dt.getFullYear() + warrantyYears);
+  return dt.toISOString();
+}
+
 export function buildWhatsAppProposalUrl(params: {
   clientPhone: string;
   clientName: string;
