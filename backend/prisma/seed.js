@@ -7,14 +7,14 @@ async function main() {
   console.log('🌱 Bazaya ilkin məlumatlar (seed) əlavə edilir...');
 
   // 1. ADMIN (Müdir) yoxlanışı və yaradılması
-  const adminPhone = '0500000000';
+  const adminPhone = '0553015100';
   const existingAdmin = await prisma.worker.findUnique({
     where: { phone: adminPhone },
   });
 
   if (!existingAdmin) {
     const salt = await bcrypt.genSalt(10);
-    const passwordHash = await bcrypt.hash('admin123', salt);
+    const passwordHash = await bcrypt.hash('insaat1980', salt);
 
     const admin = await prisma.worker.create({
       data: {

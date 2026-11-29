@@ -48,7 +48,7 @@ async function runTests() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       },
-      { phone: '0500000000', password: 'admin123' }
+      { phone: '0553015100', password: 'insaat1980' }
     );
     console.log('Status:', loginRes.status);
     console.log('Response:', JSON.stringify(loginRes.data, null, 2));
