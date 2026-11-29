@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const adminRoutes = require('./routes/index');
 const ustaRoutes = require('./routes/usta.routes');
+const publicClientRoutes = require('./routes/public.routes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -64,6 +65,9 @@ app.use('/api/admin', adminRoutes);
 
 // İşçi (Usta) Mobil Portalı API marşrutları
 app.use('/api/usta', ustaRoutes);
+
+// Müştəri Magic-Link Portalı API marşrutları (Public)
+app.use('/api/public', publicClientRoutes);
 
 // Tapılmayan marşrutlar (404)
 app.use((req, res) => {

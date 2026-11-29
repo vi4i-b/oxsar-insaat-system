@@ -135,6 +135,7 @@ model DailyLog {
 
   @@index([usta_id, status])
   @@index([usta_id, work_date])
+  @@index([project_id, status, work_date])
   @@map("daily_logs")
 }
 

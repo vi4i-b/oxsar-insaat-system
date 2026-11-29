@@ -182,25 +182,39 @@ const getAuditLogs = async (req, res) => {
       }),
     ]);
 
-    const formattedLogs = logs.map((log) => ({
-      id: log.id,
-      actor: log.actor
-        ? {
-            id: log.actor.id,
-            full_name: log.actor.full_name,
-            role: log.actor.role,
-          }
-        : {
-            id: '',
-            full_name: 'Sistem',
-            role: 'ADMIN',
-          },
-      action: log.action,
-      target_table: log.target_table,
-      target_id: log.target_id || '',
-      details: log.details,
-      created_at: log.created_at,
-    }));
+    const formattedLogs = logs.map((log) => {
+      const isClientActor = !log.actor && String(log.action || '').startsWith('CLIENT_');
+      const clientName =
+        log.details && typeof log.details === 'object' && log.details.client_name
+          ? String(log.details.client_name).trim()
+          : '';
+
+      return {
+        id: log.id,
+        actor: log.actor
+          ? {
+              id: log.actor.id,
+              full_name: log.actor.full_name,
+              role: log.actor.role,
+            }
+          : isClientActor
+          ? {
+              id: '',
+              full_name: clientName ? `Müştəri (${clientName})` : 'Müştəri',
+              role: 'CLIENT',
+            }
+          : {
+              id: '',
+              full_name: 'Sistem',
+              role: 'ADMIN',
+            },
+        action: log.action,
+        target_table: log.target_table,
+        target_id: log.target_id || '',
+        details: log.details,
+        created_at: log.created_at,
+      };
+    });
 
     const totalPages = Math.max(1, Math.ceil(totalItems / limit));
 
