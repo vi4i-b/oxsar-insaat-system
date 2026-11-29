@@ -11,6 +11,16 @@ function getBakuToday() {
   }).format(new Date());
 }
 
+function getBakuTime() {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Baku',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date());
+}
+
 function getBakuMonthStart() {
   return `${getBakuToday().slice(0, 7)}-01`;
 }
@@ -35,6 +45,7 @@ function parseDateOnlyUTC(dateStr) {
 
 module.exports = {
   getBakuToday,
+  getBakuTime,
   getBakuMonthStart,
   formatDateOnly,
   addDaysToDateStr,

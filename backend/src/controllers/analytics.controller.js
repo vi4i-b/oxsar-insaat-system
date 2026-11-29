@@ -289,7 +289,10 @@ const overrideDailyLog = async (req, res) => {
       let updatedStage = null;
       if (existingLog.stage_id) {
         const stageAgg = await tx.dailyLog.aggregate({
-          where: { stage_id: existingLog.stage_id },
+          where: {
+            stage_id: existingLog.stage_id,
+            status: 'CLOSED',
+          },
           _sum: { done_m2: true },
         });
         const stageCompletedM2 = Number(stageAgg._sum.done_m2 || 0);

@@ -133,6 +133,8 @@ model DailyLog {
   usta    Worker        @relation("UstaDailyLogs", fields: [usta_id], references: [id])
   stage   ProjectStage? @relation(fields: [stage_id], references: [id])
 
+  @@index([usta_id, status])
+  @@index([usta_id, work_date])
   @@map("daily_logs")
 }
 

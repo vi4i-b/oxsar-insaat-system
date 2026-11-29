@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const adminRoutes = require('./routes/index');
+const ustaRoutes = require('./routes/usta.routes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -60,6 +61,9 @@ app.get('/api/health', (req, res) => {
 
 // Müdür Portalı API marşrutları
 app.use('/api/admin', adminRoutes);
+
+// İşçi (Usta) Mobil Portalı API marşrutları
+app.use('/api/usta', ustaRoutes);
 
 // Tapılmayan marşrutlar (404)
 app.use((req, res) => {

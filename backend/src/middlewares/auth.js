@@ -92,7 +92,23 @@ const requireAdmin = (req, res, next) => {
   next();
 };
 
+/**
+ * Yalnız USTA rolu üçün icazə yoxlama middleware-i
+ */
+const requireUsta = (req, res, next) => {
+  if (!req.user || req.user.role !== 'USTA') {
+    return res.status(403).json({
+      success: false,
+      message: 'Bu hesabla İşçi (Usta) Portalına daxil olmaq hüququnuz yoxdur.',
+      error_code: 'ACCESS_DENIED',
+      details: null,
+    });
+  }
+  next();
+};
+
 module.exports = {
   verifyToken,
   requireAdmin,
+  requireUsta,
 };
